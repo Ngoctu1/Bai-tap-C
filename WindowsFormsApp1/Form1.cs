@@ -15,6 +15,24 @@ namespace WindowsFormsApp1
         public Form1()
         {
             InitializeComponent();
+            this.buttonLogin.Click += ButtonLogin_Click;
+        }
+
+        private void ButtonLogin_Click(object sender, EventArgs e)
+        {
+            var username = this.textBoxUsername.Text;
+            var password = this.textBoxPassword.Text;
+
+            if (username == "admin" && password == "12345678")
+            {
+                var studentForm = new StudentForm();
+                studentForm.ShowDialog();
+                this.Close();
+            }
+            else
+            {
+                MessageBox.Show("Sai mật khẩu hoặc sai tài khoản", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

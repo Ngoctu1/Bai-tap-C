@@ -16,7 +16,14 @@ namespace WindowsFormsApp1
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+            using (var login = new Form1())
+            {
+                var result = login.ShowDialog();
+                if (result == DialogResult.OK)
+                {
+                    Application.Run(new StudentForm());
+                }
+            }
         }
     }
 }

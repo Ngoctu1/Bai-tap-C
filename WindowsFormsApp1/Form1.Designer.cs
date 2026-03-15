@@ -47,7 +47,7 @@
             // 
             this.labelTitle.AutoSize = true;
             this.labelTitle.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            this.labelTitle.Location = new System.Drawing.Point(120, 20);
+            this.labelTitle.Location = new System.Drawing.Point(209, 9);
             this.labelTitle.Name = "labelTitle";
             this.labelTitle.Size = new System.Drawing.Size(93, 32);
             this.labelTitle.TabIndex = 0;
@@ -56,7 +56,7 @@
             // labelUsername
             // 
             this.labelUsername.AutoSize = true;
-            this.labelUsername.Location = new System.Drawing.Point(24, 66);
+            this.labelUsername.Location = new System.Drawing.Point(106, 63);
             this.labelUsername.Name = "labelUsername";
             this.labelUsername.Size = new System.Drawing.Size(73, 16);
             this.labelUsername.TabIndex = 1;
@@ -65,7 +65,7 @@
             // labelPassword
             // 
             this.labelPassword.AutoSize = true;
-            this.labelPassword.Location = new System.Drawing.Point(24, 102);
+            this.labelPassword.Location = new System.Drawing.Point(106, 99);
             this.labelPassword.Name = "labelPassword";
             this.labelPassword.Size = new System.Drawing.Size(70, 16);
             this.labelPassword.TabIndex = 3;
@@ -73,14 +73,14 @@
             // 
             // textBoxUsername
             // 
-            this.textBoxUsername.Location = new System.Drawing.Point(100, 62);
+            this.textBoxUsername.Location = new System.Drawing.Point(185, 60);
             this.textBoxUsername.Name = "textBoxUsername";
             this.textBoxUsername.Size = new System.Drawing.Size(160, 22);
             this.textBoxUsername.TabIndex = 2;
             // 
             // textBoxPassword
             // 
-            this.textBoxPassword.Location = new System.Drawing.Point(100, 98);
+            this.textBoxPassword.Location = new System.Drawing.Point(185, 96);
             this.textBoxPassword.Name = "textBoxPassword";
             this.textBoxPassword.Size = new System.Drawing.Size(160, 22);
             this.textBoxPassword.TabIndex = 4;
@@ -88,7 +88,7 @@
             // 
             // buttonLogin
             // 
-            this.buttonLogin.Location = new System.Drawing.Point(185, 140);
+            this.buttonLogin.Location = new System.Drawing.Point(215, 136);
             this.buttonLogin.Name = "buttonLogin";
             this.buttonLogin.Size = new System.Drawing.Size(75, 26);
             this.buttonLogin.TabIndex = 5;
@@ -100,7 +100,7 @@
             this.AcceptButton = this.buttonLogin;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(627, 374);
+            this.ClientSize = new System.Drawing.Size(496, 249);
             this.Controls.Add(this.buttonLogin);
             this.Controls.Add(this.textBoxPassword);
             this.Controls.Add(this.labelPassword);
