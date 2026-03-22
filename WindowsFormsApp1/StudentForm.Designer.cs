@@ -15,6 +15,7 @@
         private System.Windows.Forms.TextBox textBoxClass;
         private System.Windows.Forms.DateTimePicker dateTimePickerDob;
         private System.Windows.Forms.ComboBox comboBoxGender;
+        private System.Windows.Forms.ComboBox comboBoxClass;
         private System.Windows.Forms.Panel panelSearch;
         private System.Windows.Forms.Panel panelContainer;
         private System.Windows.Forms.TextBox textBoxSearch;
@@ -57,22 +58,25 @@
             this.dateTimePickerDob = new System.Windows.Forms.DateTimePicker();
             this.labelGender = new System.Windows.Forms.Label();
             this.comboBoxGender = new System.Windows.Forms.ComboBox();
-            this.panelSearch = new System.Windows.Forms.Panel();
             this.panelContainer = new System.Windows.Forms.Panel();
-            this.textBoxSearch = new System.Windows.Forms.TextBox();
-            this.buttonSearch = new System.Windows.Forms.Button();
             this.dataGridViewStudents = new System.Windows.Forms.DataGridView();
             this.colStudentId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colFullName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colClass = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDob = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colGender = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDob = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colClass = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.panelSearch = new System.Windows.Forms.Panel();
+            this.textBoxSearch = new System.Windows.Forms.TextBox();
+            this.buttonSearch = new System.Windows.Forms.Button();
+            this.comboBoxClass = new System.Windows.Forms.ComboBox();
+            this.button5 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
-            this.panelSearch.SuspendLayout();
+            this.panelContainer.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewStudents)).BeginInit();
+            this.panelSearch.SuspendLayout();
             this.SuspendLayout();
             // 
             // splitContainer1
@@ -84,6 +88,7 @@
             // 
             // splitContainer1.Panel1
             // 
+            this.splitContainer1.Panel1.Controls.Add(this.button5);
             this.splitContainer1.Panel1.Controls.Add(this.button4);
             this.splitContainer1.Panel1.Controls.Add(this.button3);
             this.splitContainer1.Panel1.Controls.Add(this.button2);
@@ -101,10 +106,6 @@
             // 
             // splitContainer1.Panel2
             // 
-            // panelContainer - holds search panel and data grid
-            this.panelContainer.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelContainer.Controls.Add(this.dataGridViewStudents);
-            this.panelContainer.Controls.Add(this.panelSearch);
             this.splitContainer1.Panel2.Controls.Add(this.panelContainer);
             this.splitContainer1.Size = new System.Drawing.Size(900, 500);
             this.splitContainer1.SplitterDistance = 320;
@@ -130,21 +131,23 @@
             // 
             // button2
             // 
+            this.button2.BackColor = System.Drawing.SystemColors.Highlight;
             this.button2.Location = new System.Drawing.Point(161, 357);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(75, 23);
             this.button2.TabIndex = 10;
             this.button2.Text = "Sửa";
-            this.button2.UseVisualStyleBackColor = true;
+            this.button2.UseVisualStyleBackColor = false;
             // 
             // button1
             // 
+            this.button1.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.button1.Location = new System.Drawing.Point(19, 357);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 23);
             this.button1.TabIndex = 10;
             this.button1.Text = "Thêm";
-            this.button1.UseVisualStyleBackColor = true;
+            this.button1.UseVisualStyleBackColor = false;
             // 
             // labelStudentId
             // 
@@ -193,6 +196,7 @@
             this.textBoxClass.Name = "textBoxClass";
             this.textBoxClass.Size = new System.Drawing.Size(280, 22);
             this.textBoxClass.TabIndex = 5;
+            this.textBoxClass.Visible = false;
             // 
             // labelDob
             // 
@@ -233,6 +237,74 @@
             this.comboBoxGender.Size = new System.Drawing.Size(280, 24);
             this.comboBoxGender.TabIndex = 9;
             // 
+            // panelContainer
+            // 
+            this.panelContainer.Controls.Add(this.dataGridViewStudents);
+            this.panelContainer.Controls.Add(this.panelSearch);
+            this.panelContainer.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelContainer.Location = new System.Drawing.Point(0, 0);
+            this.panelContainer.Name = "panelContainer";
+            this.panelContainer.Size = new System.Drawing.Size(576, 500);
+            this.panelContainer.TabIndex = 0;
+            // 
+            // dataGridViewStudents
+            // 
+            this.dataGridViewStudents.AllowUserToAddRows = false;
+            this.dataGridViewStudents.AllowUserToDeleteRows = false;
+            this.dataGridViewStudents.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataGridViewStudents.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridViewStudents.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colStudentId,
+            this.colFullName,
+            this.colGender,
+            this.colDob,
+            this.colClass});
+            this.dataGridViewStudents.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dataGridViewStudents.Location = new System.Drawing.Point(0, 40);
+            this.dataGridViewStudents.MultiSelect = false;
+            this.dataGridViewStudents.Name = "dataGridViewStudents";
+            this.dataGridViewStudents.ReadOnly = true;
+            this.dataGridViewStudents.RowHeadersVisible = false;
+            this.dataGridViewStudents.RowHeadersWidth = 51;
+            this.dataGridViewStudents.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dataGridViewStudents.Size = new System.Drawing.Size(576, 460);
+            this.dataGridViewStudents.TabIndex = 0;
+            // 
+            // colStudentId
+            // 
+            this.colStudentId.HeaderText = "Mã SV";
+            this.colStudentId.MinimumWidth = 4;
+            this.colStudentId.Name = "colStudentId";
+            this.colStudentId.ReadOnly = true;
+            // 
+            // colFullName
+            // 
+            this.colFullName.HeaderText = "Họ và tên";
+            this.colFullName.MinimumWidth = 8;
+            this.colFullName.Name = "colFullName";
+            this.colFullName.ReadOnly = true;
+            // 
+            // colGender
+            // 
+            this.colGender.HeaderText = "Giới tính";
+            this.colGender.MinimumWidth = 6;
+            this.colGender.Name = "colGender";
+            this.colGender.ReadOnly = true;
+            // 
+            // colDob
+            // 
+            this.colDob.HeaderText = "Ngày sinh";
+            this.colDob.MinimumWidth = 6;
+            this.colDob.Name = "colDob";
+            this.colDob.ReadOnly = true;
+            // 
+            // colClass
+            // 
+            this.colClass.HeaderText = "Lớp";
+            this.colClass.MinimumWidth = 6;
+            this.colClass.Name = "colClass";
+            this.colClass.ReadOnly = true;
+            // 
             // panelSearch
             // 
             this.panelSearch.Controls.Add(this.textBoxSearch);
@@ -262,63 +334,24 @@
             this.buttonSearch.Text = "Tìm";
             this.buttonSearch.UseVisualStyleBackColor = true;
             // 
-            // dataGridViewStudents
+            // comboBoxClass
             // 
-            this.dataGridViewStudents.AllowUserToAddRows = false;
-            this.dataGridViewStudents.AllowUserToDeleteRows = false;
-            this.dataGridViewStudents.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dataGridViewStudents.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewStudents.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colStudentId,
-            this.colFullName,
-            this.colGender,
-            this.colDob,
-            this.colClass});
-            this.dataGridViewStudents.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridViewStudents.Location = new System.Drawing.Point(0, 0);
-            this.dataGridViewStudents.MultiSelect = false;
-            this.dataGridViewStudents.Name = "dataGridViewStudents";
-            this.dataGridViewStudents.ReadOnly = true;
-            this.dataGridViewStudents.RowHeadersVisible = false;
-            this.dataGridViewStudents.RowHeadersWidth = 51;
-            this.dataGridViewStudents.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridViewStudents.Size = new System.Drawing.Size(576, 500);
-            this.dataGridViewStudents.TabIndex = 0;
+            this.comboBoxClass.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxClass.FormattingEnabled = true;
+            this.comboBoxClass.Location = new System.Drawing.Point(18, 156);
+            this.comboBoxClass.Name = "comboBoxClass";
+            this.comboBoxClass.Size = new System.Drawing.Size(280, 24);
+            this.comboBoxClass.TabIndex = 11;
             // 
-            // colStudentId
+            // button5
             // 
-            this.colStudentId.HeaderText = "Mã SV";
-            this.colStudentId.MinimumWidth = 4;
-            this.colStudentId.Name = "colStudentId";
-            this.colStudentId.ReadOnly = true;
-            // 
-            // colFullName
-            // 
-            this.colFullName.HeaderText = "Họ và tên";
-            this.colFullName.MinimumWidth = 8;
-            this.colFullName.Name = "colFullName";
-            this.colFullName.ReadOnly = true;
-            // 
-            // colClass
-            // 
-            this.colClass.HeaderText = "Lớp";
-            this.colClass.MinimumWidth = 6;
-            this.colClass.Name = "colClass";
-            this.colClass.ReadOnly = true;
-            // 
-            // colDob
-            // 
-            this.colDob.HeaderText = "Ngày sinh";
-            this.colDob.MinimumWidth = 6;
-            this.colDob.Name = "colDob";
-            this.colDob.ReadOnly = true;
-            // 
-            // colGender
-            // 
-            this.colGender.HeaderText = "Giới tính";
-            this.colGender.MinimumWidth = 6;
-            this.colGender.Name = "colGender";
-            this.colGender.ReadOnly = true;
+            this.button5.Location = new System.Drawing.Point(40, 451);
+            this.button5.Name = "button5";
+            this.button5.Size = new System.Drawing.Size(175, 33);
+            this.button5.TabIndex = 11;
+            this.button5.Text = "Quản lý lớp học";
+            this.button5.UseVisualStyleBackColor = true;
+            this.button5.Click += new System.EventHandler(this.button5_Click);
             // 
             // StudentForm
             // 
@@ -334,9 +367,10 @@
             this.splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
+            this.panelContainer.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewStudents)).EndInit();
             this.panelSearch.ResumeLayout(false);
             this.panelSearch.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewStudents)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -347,5 +381,6 @@
         private System.Windows.Forms.Button button4;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button button5;
     }
 }

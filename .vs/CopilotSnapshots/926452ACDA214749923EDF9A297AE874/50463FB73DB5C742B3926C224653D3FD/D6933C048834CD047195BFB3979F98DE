@@ -1,0 +1,118 @@
+﻿using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class StudentForm : Form
+    {
+        private DB_SinhVienDataSet _dataSet;
+        private DB_SinhVienDataSetTableAdapters.SVienTableAdapter _adapter;
+        public StudentForm()
+        {
+            InitializeComponent();
+            Load += StudentForm_Load;
+        }
+
+        private void StudentForm_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                _dataSet = new DB_SinhVienDataSet();
+                _adapter = new DB_SinhVienDataSetTableAdapters.SVienTableAdapter();
+
+                // Fill dataset from database
+                _adapter.Fill(_dataSet.SVien);
+
+                // Map DataPropertyName for existing columns (ensure correct binding)
+                if (dataGridViewStudents.Columns.Contains("colStudentId"))
+                    dataGridViewStudents.Columns["colStudentId"].DataPropertyName = "msv";
+                if (dataGridViewStudents.Columns.Contains("colFullName"))
+                    dataGridViewStudents.Columns["colFullName"].DataPropertyName = "name";
+                if (dataGridViewStudents.Columns.Contains("colGender"))
+                    dataGridViewStudents.Columns["colGender"].DataPropertyName = "gender";
+                if (dataGridViewStudents.Columns.Contains("colDob"))
+                    dataGridViewStudents.Columns["colDob"].DataPropertyName = "birth";
+                if (dataGridViewStudents.Columns.Contains("colClass"))
+                   
+                    dataGridViewStudents.Columns["colClass"].DataPropertyName = "classid";
+
+                
+                dataGridViewStudents.CellFormatting += DataGridViewStudents_CellFormatting;
+
+                dataGridViewStudents.AutoGenerateColumns = false;
+                dataGridViewStudents.DataSource = _dataSet.SVien;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không thể load dữ liệu: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void DataGridViewStudents_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            try
+            {
+                var grid = sender as DataGridView;
+                if (grid == null) return;
+
+                if (grid.Columns[e.ColumnIndex].Name == "colGender")
+                {
+                    if (e.Value == null || e.Value == DBNull.Value)
+                    {
+                        e.Value = string.Empty;
+                        e.FormattingApplied = true;
+                        return;
+                    }
+                    // handle numeric and boolean values
+                    var val = e.Value;
+                    int numeric;
+                    if (val is int || val is long || val is short || val is byte || val is decimal)
+                    {
+                        numeric = Convert.ToInt32(val);
+                        e.Value = (numeric == 1) ? "Nam" : "Nữ";
+                        e.FormattingApplied = true;
+                        return;
+                    }
+                    if (val is bool)
+                    {
+                        e.Value = ((bool)val) ? "Nam" : "Nữ";
+                        e.FormattingApplied = true;
+                        return;
+                    }
+
+                    var raw = e.Value.ToString();
+                    if (raw == "1" || raw.Equals("Nam", StringComparison.OrdinalIgnoreCase))
+                    {
+                        e.Value = "Nam";
+                        e.FormattingApplied = true;
+                        return;
+                    }
+                    if (raw == "0" || raw.Equals("Nu", StringComparison.OrdinalIgnoreCase) || raw.Equals("Nữ", StringComparison.OrdinalIgnoreCase))
+                    {
+                        e.Value = "Nữ";
+                        e.FormattingApplied = true;
+                        return;
+                    }
+
+                    // fallback: map common letter codes
+                    if (raw.Equals("M", StringComparison.OrdinalIgnoreCase))
+                    {
+                        e.Value = "Nam";
+                        e.FormattingApplied = true;
+                        return;
+                    }
+                    if (raw.Equals("F", StringComparison.OrdinalIgnoreCase))
+                    {
+                        e.Value = "Nữ";
+                        e.FormattingApplied = true;
+                        return;
+                    }
+                }
+            }
+            catch
+            {
+                // ignore formatting errors
+            }
+        }
+    }
+}

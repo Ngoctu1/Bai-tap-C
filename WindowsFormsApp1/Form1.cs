@@ -23,10 +23,11 @@ namespace WindowsFormsApp1
             var username = this.textBoxUsername.Text;
             var password = this.textBoxPassword.Text;
 
-            if (username == "admin" && password == "12345678")
+            if (username == "admin" && password == "123456")
             {
-                var studentForm = new StudentForm();
-                studentForm.ShowDialog();
+                this.Hide();
+                StudentForm main = new StudentForm();
+                main.ShowDialog();
                 this.Close();
             }
             else
